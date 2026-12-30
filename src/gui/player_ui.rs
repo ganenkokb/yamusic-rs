@@ -155,6 +155,8 @@ impl Ctx {
         app.set_playing(s.playing);
         app.set_user_paused(s.paused);
         self.platform.update_taskbar(ui.window(), started && s.track.is_some(), s.playing);
+        #[cfg(target_os = "macos")]
+        crate::platform::now_playing::update(&s);
         self.update_source(&s.source);
         app.set_likes_revision(s.likes_revision);
         app.set_loading(s.loading);

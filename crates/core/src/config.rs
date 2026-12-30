@@ -122,7 +122,7 @@ impl Default for Config {
             hide_nav_nonmusic: false,
             mode: "smooth".into(),
             skin: "modern".into(),
-            system_frame: false,
+            system_frame: cfg!(target_os = "macos"),
             download_dir: String::new(),
             download_flac: false,
             log_volume: false,
@@ -287,7 +287,7 @@ impl Config {
             disk.refresh_sealed = (sec.seal)("refresh", t);
         }
         // Спрятать некуда (Linux без связки ключей) — открытым текстом, в файле только для владельца.
-        disk.token_plain = if disk.token_sealed.is_none() { self.token.clone() } else { None };
+        disk.token_plain = if !cfg!(target_os = "macos") && disk.token_sealed.is_none() { self.token.clone() } else { None };
         if let Ok(s) = serde_json::to_string_pretty(&disk) {
             let path = dir().join("config.json");
             let tmp = dir().join("config.json.tmp");

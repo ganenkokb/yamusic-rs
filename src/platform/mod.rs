@@ -1,13 +1,17 @@
 //! Системный слой десктопа: ОС, хранение токена, SMTC/MPRIS, трей, панель задач и Discord.
 
 pub mod discord;
+#[cfg(target_os = "macos")]
+pub mod now_playing;
 #[cfg(target_os = "linux")]
 pub mod mpris;
+#[cfg_attr(target_os = "macos", path = "keychain.rs")]
 pub mod secret;
 #[cfg(windows)]
 pub mod smtc;
 #[cfg_attr(windows, path = "sys/windows.rs")]
 #[cfg_attr(target_os = "linux", path = "sys/linux.rs")]
+#[cfg_attr(target_os = "macos", path = "sys/macos.rs")]
 pub mod sys;
 #[cfg(windows)]
 pub mod thumbbar;
@@ -108,6 +112,11 @@ pub fn tray_active() -> bool {
 
 /// Подписаться на команды системного медиаплеера (SMTC на Windows, MPRIS на Linux).
 pub fn install_media(player: &Player, on_event: impl Fn(MediaEvent) + Send + Sync + 'static) {
+    #[cfg(target_os = "macos")]
+    {
+        let _ = player;
+        now_playing::install(on_event);
+    }
     #[cfg(windows)]
     smtc::spawn(player.clone(), move |e| {
         let ev = match e {

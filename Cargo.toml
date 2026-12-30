@@ -75,6 +75,17 @@ secret-service = { version = "5.2", default-features = false, features = ["rt-as
 # Системный трей StatusNotifierItem через тот же zbus 5 + async-io, без GTK.
 ksni = { version = "0.3", default-features = false, features = ["async-io", "blocking"] }
 
+[target.'cfg(target_os = "macos")'.dependencies]
+arboard = { version = "3.7", default-features = false, features = ["image-data"] }
+security-framework = "3.7"
+block2 = "0.6"
+objc2 = "0.6"
+objc2-foundation = { version = "0.3", default-features = false, features = ["std", "NSDictionary", "NSString", "NSValue"] }
+objc2-media-player = { version = "0.3", default-features = false, features = [
+  "std", "block2", "MPMediaItem", "MPNowPlayingInfoCenter",
+  "MPRemoteCommand", "MPRemoteCommandCenter", "MPRemoteCommandEvent",
+] }
+
 [build-dependencies]
 slint-build = "1.19"
 
